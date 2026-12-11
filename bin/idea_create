@@ -11,5 +11,10 @@ tags: []
 
 EOS
 
+before=$(md5sum "$FILE" | cut -d' ' -f1)
 vim -c '/<title>' "$FILE"
-
+after=$(md5sum "$FILE" 2>/dev/null | cut -d' ' -f1)
+if [ "$before" = "$after" ]; then
+  rm "$FILE"
+  echo "unchanged, removed: $FILE"
+fi
