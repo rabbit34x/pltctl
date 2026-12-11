@@ -1,6 +1,5 @@
 #!/bin/bash
 
-mkdir -p notebook
 FILE="$HOME/plt/notebook/$(date +%Y%m%d%H%M%S).txt"
 
 cat << EOS > "$FILE"
