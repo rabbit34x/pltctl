@@ -1,6 +1,8 @@
 #!/bin/bash
 
-rg --with-filename '^title:' notebook/ |
+FILE="$HOME/plt/notebook/"
+
+rg --with-filename '^title:' "$FILE" |
   fzf |
   cut -d: -f1 |
   xargs -r vim

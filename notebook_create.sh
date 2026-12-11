@@ -1,7 +1,7 @@
 #!/bin/bash
 
 mkdir -p notebook
-FILE="notebook/$(date +%Y%m%d%H%M%S).txt"
+FILE="$HOME/plt/notebook/$(date +%Y%m%d%H%M%S).txt"
 
 cat << EOS > "$FILE"
 ============================================================

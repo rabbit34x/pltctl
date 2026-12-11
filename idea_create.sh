@@ -1,7 +1,7 @@
 #!/bin/bash
 
 mkdir -p idea
-FILE="idea/$(date +%Y%m%d%H%M%S).txt"
+FILE="$HOME/plt/idea/$(date +%Y%m%d%H%M%S).txt"
 
 cat << EOS > "$FILE"
 ============================================================
