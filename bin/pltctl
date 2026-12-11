@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+case "${1:-} ${2:-}" in
+    "new idea")
+        exec idea_create
+        ;;
+    "search idea")
+        exec idea_search
+        ;;
+    "new notebook")
+        exec notebook_create
+        ;;
+    "search notebook")
+        exec notebook_search
+        ;;
+    *)
+        echo "Usage: pltctl <action> <target>" >&2
+        echo "  Actions: new, search" >&2
+        echo "  Targets: idea, notebook" >&2
+        exit 1
+        ;;
+esac
+
