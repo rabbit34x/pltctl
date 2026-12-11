@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 FILE="$HOME/plt/idea/$(date +%Y%m%d%H%M%S).txt"
 
