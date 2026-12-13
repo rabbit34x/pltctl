@@ -15,6 +15,7 @@ cd "$root"
       for f in "$folder"/*.txt; do
         [ -e "$f" ] || continue
         title=$(sed -n 's/^title: //p' "$f" | head -1)
+        status=$(sed -n 's/^status: //p' "$f" | head -1)
         date=$(sed -n 's/^date: \([0-9-]*\).*/\1/p' "$f" | head -1)
         base=$(basename "$f" .txt)
         if [ -z "$date" ] && [[ $base =~ ^[0-9]{8} ]]; then
@@ -23,7 +24,7 @@ cd "$root"
         [ -n "$title" ] || title="$base"
         sortkey="$base"
         [[ $base =~ ^[0-9]{14} ]] || sortkey="00000000000000"
-        printf '%s\t%s\t%s\t%s\n' "$sortkey" "${date:--}" "$title" "$f"
+        printf '%s\t%s\t%s\t%s\t%s\n' "$sortkey" "${date:--}" "${status:-draft}" "$title" "$f"
       done | sort -r
     )
     [ -n "$entries" ] || continue
@@ -31,11 +32,15 @@ cd "$root"
     echo "$folder"
     echo "------------------------------------------------------------"
     echo
-    printf '%s\n' "$entries" | while IFS=$'\t' read -r _ date title path; do
+    printf '%s\n' "$entries" | while IFS=$'\t' read -r _ date status title path; do
+      case "$status" in
+        done) icon='📄' ;;
+        *) icon='📝' ;;
+      esac
       if [ "$date" = "-" ]; then
-        printf '[%s](%s)  \n' "$title" "$path"
+        printf '%s [%s](%s)  \n' "$icon" "$title" "$path"
       else
-        printf '%s  [%s](%s)  \n' "$date" "$title" "$path"
+        printf '%s  %s [%s](%s)  \n' "$date" "$icon" "$title" "$path"
       fi
     done
   done
