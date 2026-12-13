@@ -34,7 +34,9 @@ Getting Started
   1. Create your notes repository (keep it private if you like):
        mkdir ~/plt && cd ~/plt
        git init
-       mkdir notes quotes
+       mkdir notes
+     Folders are created on demand: pltctl new <folder> makes
+     ~/plt/<folder> if it does not exist yet.
        git add -A && git commit -m init
      To sync between machines, add a remote:
        git remote add origin <your-repository-url>
