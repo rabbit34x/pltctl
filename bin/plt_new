@@ -10,7 +10,8 @@ while [ $# -gt 0 ]; do
     *) folder="$1"; shift ;;
   esac
 done
-[ -n "$template_name" ] || template_name="$folder"
+explicit_template=1
+[ -n "$template_name" ] || { template_name="$folder"; explicit_template=0; }
 root="${PLT_DIR:-$HOME/plt}"
 if [ ! -d "$root" ]; then
   echo "plt directory not found: $root (set PLT_DIR to override)" >&2
@@ -20,7 +21,13 @@ dir="$root/$folder"
 mkdir -p "$dir"
 script_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 template="$script_dir/templates/$template_name.txt"
-[ -f "$template" ] || template="$script_dir/templates/default.txt"
+if [ ! -f "$template" ]; then
+  if [ "$explicit_template" = 1 ]; then
+    echo "template not found: $template_name" >&2
+    exit 1
+  fi
+  template="$script_dir/templates/default.txt"
+fi
 file="$dir/$(date +%Y%m%d%H%M%S).txt"
 if [ -e "$file" ]; then
   n=2

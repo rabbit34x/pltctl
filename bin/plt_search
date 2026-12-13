@@ -6,7 +6,10 @@ if [ ! -d "$root" ]; then
   echo "plt directory not found: $root (set PLT_DIR to override)" >&2
   exit 1
 fi
-rg --with-filename '^title:' "$root/$folder/" |
-  fzf |
-  cut -d: -f1 |
-  xargs -r -o vim
+file=$(
+  rg --with-filename '^title:' "$root/$folder/" |
+    fzf |
+    cut -d: -f1
+) || exit 0
+[ -n "$file" ] || exit 0
+exec vim -- "$file"
