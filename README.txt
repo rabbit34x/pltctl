@@ -7,17 +7,17 @@ Requirements
 
 Usage
 ------------------------------------------------------
-  pltctl new [folder] [-t template]
+  $ pltctl new [folder] [-t template]
       Create a timestamped note in ~/plt/<folder> (default: notes)
       and open it in vim. Unchanged files are removed.
       Template: templates/<folder>.txt, else templates/default.txt.
       -t/--template picks templates/<name>.txt explicitly;
       a missing explicit template is an error.
-  pltctl search [folder]
+  $ pltctl search [folder]
       Pick a note by title with fzf and open it in vim.
-  pltctl pull
+  $ pltctl pull
       git pull --ff-only in the plt repository.
-  pltctl push [message]
+  $ pltctl push [message]
       Commit all changes (default message: up) and push.
 
 Environment
@@ -32,19 +32,19 @@ Setup
 Getting Started
 ------------------------------------------------------
   1. Create your notes repository (keep it private if you like):
-       mkdir ~/plt && cd ~/plt
-       git init
-       mkdir notes
+       $ mkdir ~/plt && cd ~/plt
+       $ git init
+       $ mkdir notes
+       $ git add -A && git commit -m init
      Folders are created on demand: pltctl new <folder> makes
      ~/plt/<folder> if it does not exist yet.
-       git add -A && git commit -m init
      To sync between machines, add a remote:
-       git remote add origin <your-repository-url>
-       git push -u origin main
+       $ git remote add origin <your-repository-url>
+       $ git push -u origin main
   2. Install pltctl:
-       git clone https://github.com/rabbit34x/pltctl
-       export PATH="$PWD/pltctl/bin:$PATH"
-       source pltctl/completions/pltctl.bash
+       $ git clone https://github.com/rabbit34x/pltctl
+       $ export PATH="$PWD/pltctl/bin:$PATH"
+       $ source pltctl/completions/pltctl.bash
   3. Write your first note:
-       pltctl new
-       pltctl push
+       $ pltctl new
+       $ pltctl push
