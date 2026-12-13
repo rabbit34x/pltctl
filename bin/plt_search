@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+folder="${1:-notes}"
+rg --with-filename '^title:' "$HOME/plt/$folder/" |
+  fzf |
+  cut -d: -f1 |
+  xargs -r -o vim

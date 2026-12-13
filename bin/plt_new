@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+folder="${1:-notes}"
+root="$HOME/plt"
+dir="$root/$folder"
+mkdir -p "$dir"
+script_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+template="$script_dir/templates/$folder.txt"
+[ -f "$template" ] || template="$script_dir/templates/default.txt"
+file="$dir/$(date +%Y%m%d%H%M%S).txt"
+sed "s/%DATE%/$(date '+%Y-%m-%d %H:%M:%S')/" "$template" > "$file"
+before=$(md5sum "$file" | cut -d' ' -f1)
+vim -c '/<title>' "$file"
+after=$(md5sum "$file" 2>/dev/null | cut -d' ' -f1)
+if [ "$before" = "$after" ]; then
+  rm "$file"
+  echo "unchanged, removed: $file"
+fi

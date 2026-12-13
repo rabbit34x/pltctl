@@ -1,25 +1,11 @@
 #!/usr/bin/env bash
-
 set -euo pipefail
-
-case "${1:-} ${2:-}" in
-    "new idea")
-        exec idea_create
-        ;;
-    "search idea")
-        exec idea_search
-        ;;
-    "new notebook")
-        exec notebook_create
-        ;;
-    "search notebook")
-        exec notebook_search
-        ;;
+case "${1:-}" in
+    new)    exec plt_new "${2:-notes}" ;;
+    search) exec plt_search "${2:-notes}" ;;
     *)
-        echo "Usage: pltctl <action> <target>" >&2
-        echo "  Actions: new, search" >&2
-        echo "  Targets: idea, notebook" >&2
+        echo "Usage: pltctl <new|search> [folder]" >&2
+        echo "  folder defaults to notes; any folder under ~/plt works" >&2
         exit 1
         ;;
 esac
-
