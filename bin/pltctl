@@ -3,8 +3,11 @@ set -euo pipefail
 case "${1:-}" in
     new)    exec plt_new "${2:-notes}" ;;
     search) exec plt_search "${2:-notes}" ;;
+    pull)   exec plt_pull ;;
+    push)   exec plt_push "${2:-}" ;;
     *)
         echo "Usage: pltctl <new|search> [folder]" >&2
+        echo "       pltctl <pull|push> [commit-message]" >&2
         echo "  folder defaults to notes; any folder under ~/plt works" >&2
         exit 1
         ;;

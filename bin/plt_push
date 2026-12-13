@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="${PLT_DIR:-$HOME/plt}"
+if [ ! -d "$root" ]; then
+  echo "plt directory not found: $root (set PLT_DIR to override)" >&2
+  exit 1
+fi
+cd "$root"
+git add -A
+if git diff --cached --quiet; then
+  echo "nothing to commit"
+else
+  git commit -m "${1:-up}"
+fi
+git push

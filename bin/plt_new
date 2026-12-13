@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 folder="${1:-notes}"
-root="$HOME/plt"
+root="${PLT_DIR:-$HOME/plt}"
+if [ ! -d "$root" ]; then
+  echo "plt directory not found: $root (set PLT_DIR to override)" >&2
+  exit 1
+fi
 dir="$root/$folder"
 mkdir -p "$dir"
 script_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
