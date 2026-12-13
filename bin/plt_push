@@ -6,6 +6,7 @@ if [ ! -d "$root" ]; then
   exit 1
 fi
 cd "$root"
+plt_index >/dev/null
 git add -A
 if git diff --cached --quiet; then
   echo "nothing to commit"

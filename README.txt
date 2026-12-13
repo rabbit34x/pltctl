@@ -15,6 +15,9 @@ Usage
       a missing explicit template is an error.
   $ pltctl search [folder]
       Pick a note by title with fzf and open it in vim.
+  $ pltctl index
+      Regenerate README.md in the plt repository root.
+      Also runs automatically on push.
   $ pltctl pull
       git pull --ff-only in the plt repository.
   $ pltctl push [message]

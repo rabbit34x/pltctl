@@ -9,7 +9,7 @@ _pltctl() {
         return
     fi
     case "$COMP_CWORD" in
-        1) COMPREPLY=( $(compgen -W "new search pull push" -- "$cur") ) ;;
+        1) COMPREPLY=( $(compgen -W "new search pull push index" -- "$cur") ) ;;
         2) COMPREPLY=( $(compgen -W "$(ls -d "${PLT_DIR:-$HOME/plt}"/*/ 2>/dev/null | xargs -n1 basename) -t --template" -- "$cur") ) ;;
         *) COMPREPLY=( $(compgen -W "-t --template" -- "$cur") ) ;;
     esac

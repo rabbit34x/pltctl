@@ -3,12 +3,13 @@ set -euo pipefail
 case "${1:-}" in
     new)    shift; exec plt_new "$@" ;;
     search) exec plt_search "${2:-notes}" ;;
+    index)  exec plt_index ;;
     pull)   exec plt_pull ;;
     push)   exec plt_push "${2:-}" ;;
     *)
         echo "Usage: pltctl new [folder] [-t template]" >&2
         echo "       pltctl search [folder]" >&2
-        echo "       pltctl <pull|push> [commit-message]" >&2
+        echo "       pltctl <pull|push|index> [commit-message]" >&2
         echo "  folder defaults to notes; template defaults to templates/<folder>.txt or default.txt" >&2
         exit 1
         ;;
