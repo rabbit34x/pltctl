@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-folder="${1:-notes}"
+folder="notes"
+template_name=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -t|--template) template_name="${2:?template name required}"; shift 2 ;;
+    --template=*)  template_name="${1#--template=}"; shift ;;
+    -*) echo "unknown option: $1" >&2; exit 1 ;;
+    *) folder="$1"; shift ;;
+  esac
+done
+[ -n "$template_name" ] || template_name="$folder"
 root="${PLT_DIR:-$HOME/plt}"
 if [ ! -d "$root" ]; then
   echo "plt directory not found: $root (set PLT_DIR to override)" >&2
@@ -9,9 +19,14 @@ fi
 dir="$root/$folder"
 mkdir -p "$dir"
 script_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
-template="$script_dir/templates/$folder.txt"
+template="$script_dir/templates/$template_name.txt"
 [ -f "$template" ] || template="$script_dir/templates/default.txt"
 file="$dir/$(date +%Y%m%d%H%M%S).txt"
+if [ -e "$file" ]; then
+  n=2
+  while [ -e "${file%.txt}-$n.txt" ]; do n=$((n + 1)); done
+  file="${file%.txt}-$n.txt"
+fi
 sed "s/%DATE%/$(date '+%Y-%m-%d %H:%M:%S')/" "$template" > "$file"
 before=$(md5sum "$file" | cut -d' ' -f1)
 vim -c '/<title>' "$file"
