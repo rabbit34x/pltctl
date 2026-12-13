@@ -28,3 +28,21 @@ Setup
 ------------------------------------------------------
   Put bin/ on PATH. Source completions/pltctl.bash for completion.
   Alias p=pltctl is assumed in examples.
+
+Getting Started
+------------------------------------------------------
+  1. Create your notes repository (keep it private if you like):
+       mkdir ~/plt && cd ~/plt
+       git init
+       mkdir notes quotes
+       git add -A && git commit -m init
+     To sync between machines, add a remote:
+       git remote add origin <your-repository-url>
+       git push -u origin main
+  2. Install pltctl:
+       git clone https://github.com/rabbit34x/pltctl
+       export PATH="$PWD/pltctl/bin:$PATH"
+       source pltctl/completions/pltctl.bash
+  3. Write your first note:
+       pltctl new
+       pltctl push
