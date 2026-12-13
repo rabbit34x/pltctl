@@ -33,8 +33,9 @@ Getting Started
 ------------------------------------------------------
   1. Create your notes repository (keep it private if you like):
        $ mkdir ~/plt && cd ~/plt
-       $ git init
+       $ git init -b main
        $ mkdir notes
+       $ touch notes/.gitkeep
        $ git add -A && git commit -m init
      Folders are created on demand: pltctl new <folder> makes
      ~/plt/<folder> if it does not exist yet.
@@ -42,9 +43,10 @@ Getting Started
        $ git remote add origin <your-repository-url>
        $ git push -u origin main
   2. Install pltctl:
+       $ cd ~
        $ git clone https://github.com/rabbit34x/pltctl
-       $ export PATH="$PWD/pltctl/bin:$PATH"
-       $ source pltctl/completions/pltctl.bash
+       $ export PATH="$HOME/pltctl/bin:$PATH"
+       $ source ~/pltctl/completions/pltctl.bash
   3. Write your first note:
        $ pltctl new
        $ pltctl push
